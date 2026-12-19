@@ -233,7 +233,31 @@ comment ( Velocidad de paso por agujas para ETCS )
 
 SignalType ( "VELOCIDADLINK"
     SignalFnType ( SPEED )
-    Include ( "sigcfg_ocultas.inc" )
+    comment ( Speed limit of the route through the linked junction, given by the heads of the shape: one aspect )
+    comment ( per speed, so that multiplayer clients, which do not run the script, take it from the aspect. )
+    comment ( STOP: no limit, route not set or no speed heads. )
+    SignalLightTex ( "iadtex" )
+    SignalLights ( 1
+        SignalLight ( 0 "White Light"
+            Position ( 0 -40.200 0.185 )
+            Radius ( 0.39 )
+        )
+    )
+    SignalDrawStates ( 1
+        SignalDrawState ( 0
+            "Unlit"
+        )
+    )
+    SignalAspects ( 8
+        SignalAspect ( STOP                 "Unlit" )
+        SignalAspect ( STOP_AND_PROCEED     "Unlit"     SpeedKPH ( 30 ) )
+        SignalAspect ( RESTRICTING          "Unlit"     SpeedKPH ( 50 ) )
+        SignalAspect ( APPROACH_1           "Unlit"     SpeedKPH ( 60 ) )
+        SignalAspect ( APPROACH_2           "Unlit"     SpeedKPH ( 100 ) )
+        SignalAspect ( APPROACH_3           "Unlit"     SpeedKPH ( 120 ) )
+        SignalAspect ( CLEAR_1              "Unlit"     SpeedKPH ( 160 ) )
+        SignalAspect ( CLEAR_2              "Unlit"     SpeedKPH ( 220 ) )
+    )
 )
 
 SignalType ( "PANTALLA_ERTMS"
